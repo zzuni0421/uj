@@ -103,37 +103,31 @@ async function refresh() {
   }
 }
 
-// Google / 카카오 소셜 로그인
+// Google 로그인
 async function socialLogin(provider) {
   if (!supabase) {
     msg("authMsg", "Supabase 연결을 확인해 주세요.");
     return;
   }
 
-  msg("authMsg", "로그인 페이지로 이동합니다...");
+  msg("authMsg", "Google 로그인 페이지로 이동합니다...");
 
   try {
     const { error } = await supabase.auth.signInWithOAuth({
-      provider,
+      provider: "google",
       options: {
-        redirectTo: window.location.origin,
-
-        // 카카오에서는 이메일을 요청하지 않음
-        ...(provider === "kakao" && {
-          scopes: "profile_nickname,profile_image"
-        })
+        redirectTo: window.location.origin
       }
     });
 
     if (error) throw error;
 
   } catch (e) {
-    msg("authMsg", "소셜 로그인 오류: " + e.message);
+    msg("authMsg", "Google 로그인 오류: " + e.message);
   }
 }
 
 $("googleLogin").onclick = () => socialLogin("google");
-$("kakaoLogin").onclick = () => socialLogin("kakao");
 
 // 영상 불러오기
 async function loadVideos() {
