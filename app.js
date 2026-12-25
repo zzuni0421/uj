@@ -1,4 +1,3 @@
-```javascript
 (() => {
 "use strict";
 
@@ -401,4 +400,3 @@ $("uploadForm").onsubmit = async e => {
 init();
 
 })();
-```
