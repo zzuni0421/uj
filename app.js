@@ -79,7 +79,11 @@ async function refresh() {
   show("logoutBtn");
 
   $("userLabel").textContent =
-    session.user.email || session.user.user_metadata?.full_name || "회원";
+    session.user.email ||
+    session.user.user_metadata?.full_name ||
+    session.user.user_metadata?.name ||
+    session.user.user_metadata?.preferred_username ||
+    "회원";
 
   try {
     const { data, error } = await supabase
@@ -112,11 +116,17 @@ async function socialLogin(provider) {
     const { error } = await supabase.auth.signInWithOAuth({
       provider,
       options: {
-        redirectTo: window.location.origin
+        redirectTo: window.location.origin,
+
+        // 카카오에서는 이메일을 요청하지 않음
+        ...(provider === "kakao" && {
+          scopes: "profile_nickname,profile_image"
+        })
       }
     });
 
     if (error) throw error;
+
   } catch (e) {
     msg("authMsg", "소셜 로그인 오류: " + e.message);
   }
